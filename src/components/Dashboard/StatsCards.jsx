@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom'; // ADD THIS
 import {
   Card,
   CardContent,
@@ -14,14 +15,23 @@ import {
   TrendingUp as TrendingUpIcon
 } from '@mui/icons-material';
 
-const StatCard = ({ title, value, icon, trend, color }) => (
-  <Card sx={{ 
-    borderRadius: 3, 
-    boxShadow: 3,
-    bgcolor: color + '.main',
-    color: 'white',
-    height: '100%'
-  }}>
+const StatCard = ({ title, value, icon, trend, color, onClick }) => (
+  <Card 
+    sx={{ 
+      borderRadius: 3, 
+      boxShadow: 3,
+      bgcolor: color + '.main',
+      color: 'white',
+      height: '100%',
+      cursor: onClick ? 'pointer' : 'default', // ADD CURSOR
+      transition: 'transform 0.2s, box-shadow 0.2s',
+      '&:hover': onClick ? {
+        transform: 'translateY(-4px)',
+        boxShadow: 6
+      } : {}
+    }}
+    onClick={onClick} // ADD ONCLICK
+  >
     <CardContent>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <Box>
@@ -56,13 +66,16 @@ const StatCard = ({ title, value, icon, trend, color }) => (
 );
 
 const StatsCards = () => {
+  const navigate = useNavigate(); // ADD THIS
+
   const stats = [
     {
       title: 'Total Members',
       value: '350',
       icon: <PeopleIcon sx={{ fontSize: 30 }} />,
       trend: '12% increase this month',
-      color: 'primary'
+      color: 'primary',
+      onClick: () => navigate('/members') // MAKE IT CLICKABLE
     },
     {
       title: "This Week's Donations",

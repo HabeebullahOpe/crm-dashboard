@@ -7,29 +7,18 @@ import {
   InputAdornment,
   Button,
   Chip,
-  Paper,
-  IconButton,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions
+  Paper
 } from '@mui/material';
 import {
   Search as SearchIcon,
   FilterList as FilterIcon,
-  Add as AddIcon,
-  Person as PersonIcon,
-  Email as EmailIcon,
-  Phone as PhoneIcon,
-  Edit as EditIcon,
-  Delete as DeleteIcon
+  Add as AddIcon
 } from '@mui/icons-material';
 import MemberCard from '../components/Members/MemberCard';
 import { members } from '../data/mockData';
 
 const Members = () => {
   const [searchTerm, setSearchTerm] = useState('');
-  const [openDialog, setOpenDialog] = useState(false);
   const [selectedFilter, setSelectedFilter] = useState('all');
 
   const filters = [
@@ -40,6 +29,7 @@ const Members = () => {
     { label: 'Volunteers', value: 'volunteers', count: 45 },
   ];
 
+  // Use the actual members data
   const filteredMembers = members.filter(member => {
     if (searchTerm) {
       return member.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -86,7 +76,6 @@ const Members = () => {
           <Button
             startIcon={<AddIcon />}
             variant="contained"
-            onClick={() => setOpenDialog(true)}
             sx={{ bgcolor: '#1a237e' }}
           >
             Add Member
@@ -115,46 +104,6 @@ const Members = () => {
           </Grid>
         ))}
       </Grid>
-
-      {/* Add Member Dialog */}
-      <Dialog open={openDialog} onClose={() => setOpenDialog(false)} maxWidth="sm" fullWidth>
-        <DialogTitle>Add New Member</DialogTitle>
-        <DialogContent>
-          <Box sx={{ pt: 2 }}>
-            <Grid container spacing={2}>
-              <Grid item xs={12} sm={6}>
-                <TextField fullWidth label="First Name" placeholder="John" />
-              </Grid>
-              <Grid item xs={12} sm={6}>
-                <TextField fullWidth label="Last Name" placeholder="Smith" />
-              </Grid>
-              <Grid item xs={12}>
-                <TextField fullWidth label="Email" type="email" placeholder="john@example.com" />
-              </Grid>
-              <Grid item xs={12}>
-                <TextField fullWidth label="Phone" placeholder="+1 234 567 8900" />
-              </Grid>
-              <Grid item xs={12}>
-                <TextField fullWidth label="Address" placeholder="123 Main St, Anytown" />
-              </Grid>
-              <Grid item xs={12}>
-                <TextField fullWidth label="Member Type" select SelectProps={{ native: true }}>
-                  <option value="regular">Regular Member</option>
-                  <option value="volunteer">Volunteer</option>
-                  <option value="leader">Leader</option>
-                  <option value="pastor">Pastor</option>
-                </TextField>
-              </Grid>
-            </Grid>
-          </Box>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setOpenDialog(false)}>Cancel</Button>
-          <Button variant="contained" onClick={() => setOpenDialog(false)}>
-            Add Member
-          </Button>
-        </DialogActions>
-      </Dialog>
     </Box>
   );
 };

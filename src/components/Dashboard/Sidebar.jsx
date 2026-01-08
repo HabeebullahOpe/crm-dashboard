@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom'; // ADD THIS
 import {
   Drawer,
   List,
@@ -23,16 +24,15 @@ import {
   Settings as SettingsIcon,
   Menu as MenuIcon,
   ChevronLeft as ChevronLeftIcon,
-  Notifications as NotificationsIcon,
-  Email as EmailIcon,
   Logout as LogoutIcon
 } from '@mui/icons-material';
 
 const Sidebar = () => {
   const [open, setOpen] = useState(true);
+  const navigate = useNavigate(); // ADD THIS
 
   const menuItems = [
-    { text: 'Dashboard', icon: <DashboardIcon />, path: '/', badge: null },
+    { text: 'Dashboard', icon: <DashboardIcon />, path: '/dashboard', badge: null },
     { text: 'Members', icon: <PeopleIcon />, path: '/members', badge: 350 },
     { text: 'Analytics', icon: <AnalyticsIcon />, path: '/analytics', badge: null },
     { text: 'Donations', icon: <DonationIcon />, path: '/donations', badge: 89 },
@@ -81,6 +81,7 @@ const Sidebar = () => {
           {menuItems.map((item) => (
             <ListItem key={item.text} disablePadding>
               <ListItemButton
+                onClick={() => navigate(item.path)} // ADD THIS CLICK HANDLER
                 sx={{
                   minHeight: 48,
                   justifyContent: open ? 'initial' : 'center',

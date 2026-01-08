@@ -6,6 +6,7 @@ import Sidebar from './components/Dashboard/Sidebar';
 import Dashboard from './pages/Dashboard';
 import Members from './pages/Members';
 import Analytics from './pages/Analytics';
+import Profile from './pages/Profile';
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/members" element={<Members />} />
               <Route path="/analytics" element={<Analytics />} />
+              <Route path="/profile/:id" element={<Profile />} />
             </Routes>
           </Box>
         </Box>

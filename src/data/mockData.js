@@ -34,7 +34,7 @@ export const members = [
   {
     id: 3,
     name: 'Robert Chen',
-    email: 'r.chen@example.com',
+    email: 'robertchen@example.com',
     phone: '+1 (555) 456-7890',
     role: 'Leader',
     attendance: 99,
